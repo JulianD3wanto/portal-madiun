@@ -1,0 +1,107 @@
+.layanan-container {
+    text-align: center; /* Pusatkan teks */
+    padding: 20px;
+}
+
+.kategori-title {
+    font-family: 'Arial', sans-serif; /* Pilih font sans-serif */
+    font-size: 36px; /* Ukuran font */
+    line-height: 1.2; /* Jarak antar baris */
+}
+
+.text-black {
+    color: #000000 !important;
+    font-weight: bold;
+    
+}
+
+.text-color {
+    color: #00574b; /* Warna hijau kebiruan */
+    font-weight: bold; /* Teks tebal */
+}
+
+.layanan-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.layanan-card {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Tambahkan transisi */
+    font-weight: bold;
+}
+
+.layanan-card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2) !important;
+    background-color: #f9f9f9 !important;
+}
+
+
+.layanan-icon img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease; /* Tambahkan transisi untuk gambar */
+}
+
+.layanan-card:hover .layanan-icon img {
+    transform: scale(1.1); /* Perbesar gambar saat hover */
+}
+
+.layanan-content h3 {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #333;
+    transition: color 0.3s ease; /* Tambahkan transisi warna */
+    font-weight: bold;
+}
+
+.layanan-card:hover .layanan-content h3 {
+    color: #00796b; /* Ubah warna teks saat hover */
+    font-weight: bold;
+}
+
+.layanan-content p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+    transition: color 0.3s ease; /* Tambahkan transisi warna */
+}
+
+.layanan-card:hover .layanan-content p {
+    color: #00796b; /* Ubah warna teks saat hover */
+    /* Ubah warna teks deskripsi saat hover */
+}
+
+.layanan-button {
+    display: inline-block;
+    background-color: #00796b;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Tambahkan transisi */
+}
+
+.layanan-button:hover {
+    background-color: #00574b; /* Warna tombol lebih gelap saat hover */
+    transform: scale(1.05); /* Perbesar tombol saat hover */
+}
+
+.text-black:hover {
+    color: #4e0707; /* Warna hitam lebih terang saat di-hover */
+}
+
+.text-color:hover {
+    color: #00796b; /* Warna hijau lebih terang saat di-hover */
+}
+
+

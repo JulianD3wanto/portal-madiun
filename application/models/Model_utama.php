@@ -131,5 +131,32 @@ class Model_utama extends CI_model{
 	function pengunjungonline(){
 		$bataswaktu       = time() - 300;
 		return $this->db->query("SELECT * FROM statistik WHERE online > '$bataswaktu'");
+
 	}
+
+    public function get_infografis($where = array()) {
+        return $this->db->select('id, judul, deskripsi, gambar, aktif')
+                        ->from('infografis')
+                        ->where($where)
+                        ->get()
+                        ->result_array();
+    }
+    
+    
+
+    public function insert_infografis($data) {
+        $this->db->insert('infografis', $data);
+        return $this->db->insert_id();
+    }
+
+    public function update_infografis($data, $where) {
+        $this->db->update('infografis', $data, $where);
+        return $this->db->affected_rows();
+    }
+
+    public function delete_infografis($where) {
+        $this->db->delete('infografis', $where);
+        return $this->db->affected_rows();
+    }
+   
 }

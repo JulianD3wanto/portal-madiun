@@ -36,7 +36,6 @@
                     ?>
                 </div><!--./row-fluid-->
 
-
                 <div class="td-block-row">
                     <?php 
                         $terbaru2 = $this->model_utama->view_join_two('berita','users','kategori','username','id_kategori',array('berita.aktif' => 'N','berita.headline' => 'N','berita.utama' => 'N','status' => 'Y'),'id_berita','DESC',3,3);
@@ -65,8 +64,7 @@
                               </div>";
                         }
                     ?>
-                </div><!--./row-fluid-->
-
+                </div> <!--./row-fluid-->
             </div><!-- ./block -->
 
             </div>

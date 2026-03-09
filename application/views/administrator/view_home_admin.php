@@ -85,9 +85,9 @@
       <a href="<?php echo base_url(); ?>administrator/background" class='btn btn-app'><i class='fa fa-circle'></i> Background</a>
       <a href="<?php echo base_url(); ?>administrator/agenda" class='btn btn-app'><i class='fa fa-calendar-minus-o'></i> Agenda</a>
       <a href="<?php echo base_url(); ?>administrator/agenda" class='btn btn-app'><i class='fa fa-calendar-minus-o'></i> Sekilas Info</a>
-      <a href="<?php echo base_url(); ?>administrator/jajakpendapat" class='btn btn-app'><i class='fa fa-bar-chart-o'></i> Polling</a>
+      <a href="<?php echo base_url(); ?>administrator/infografis" class='btn btn-app'><i class='fa fa-bar-chart-o'></i> Infografis</a>
       <a href="<?php echo base_url(); ?>administrator/ym" class='btn btn-app'><i class='fa fa-yahoo'></i> YM</a>
-      <a href="<?php echo base_url(); ?>administrator/download" class='btn btn-app'><i class='fa fa-download'></i> Download</a>
+      <a href="<?php echo base_url(); ?>administrator/download" class='btn btn-app'><i class='fa fa-download'></i> Layanan</a>
       <a href="<?php echo base_url(); ?>administrator/alamat" class='btn btn-app'><i class='fa fa-bed'></i> Alamat</a>
       <a href="<?php echo base_url(); ?>administrator/pesanmasuk" class='btn btn-app'><span class='badge bg-yellow'><?php echo $jmlpesan; ?></span><i class='fa fa-envelope'></i> Pesan</a>
       <a href="<?php echo base_url(); ?>administrator/manajemenuser" class='btn btn-app'><i class='fa fa-users'></i> Users</a>

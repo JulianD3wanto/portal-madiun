@@ -1,0 +1,89 @@
+.pengumuman-container {
+    background: #004d52; /* Warna biru kehijauan dari gambar */
+    padding: 20px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    text-align: center;
+    width: fit-content; /* Mengatur lebar menyesuaikan konten */
+    margin: 0 auto; /* Memusatkan elemen */
+    background-image: url('path/to/your-pattern-image.png'); /* Tambahkan pola dari gambar */
+    background-size: cover; /* Pola memenuhi area */
+    background-repeat: no-repeat;
+}
+
+.pengumuman-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #ffffff; /* Putih untuk kontras dengan biru kehijauan */
+}
+
+.pengumuman-subtitle {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #bce5e3; /* Warna biru muda untuk subtitle */
+}
+
+.pengumuman-slider {
+    display: flex;
+    gap: 15px;
+}
+
+.pengumuman-item {
+    background: #016d71; /* Warna lebih terang dari container utama */
+    border-radius: 10px;
+    padding: 15px;
+    color: #ffffff; /* Putih untuk teks */
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    width: 250px; /* Ukuran card tetap */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animasi halus */
+}
+
+.pengumuman-item:hover {
+    transform: scale(1.1); /* Perbesar card */
+    box-shadow: 0px 8px 16px rgba(0, 255, 200, 0.5); /* Bayangan lebih terang */
+    background: linear-gradient(to bottom, #019c9f, #02c2c5); /* Latar menyala */
+}
+
+
+.pengumuman-icon img {
+    width: 200px; /* Atur ukuran lebar gambar */
+    height: 200px; /* Atur ukuran tinggi gambar */
+    margin-bottom: 10px;
+    object-fit: contain; /* Pastikan gambar tidak terpotong */
+    display: block; /* Pastikan gambar sebagai block element */
+    margin-left: auto;
+    margin-right: auto; /* Untuk memusatkan gambar di dalam div */
+}
+
+.pengumuman-content h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #bce5e3; /* Biru muda */
+}
+
+.pengumuman-content p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #d1f7f5; /* Biru kehijauan terang */
+}
+
+.pengumuman-date {
+    font-size: 12px;
+    color: #bce5e3;
+    display: block;
+    margin-top: 5px;
+}
+
+.pengumuman-slider::-webkit-scrollbar {
+    display: none; /* Hilangkan scrollbar */
+}
+
+.pengumuman-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

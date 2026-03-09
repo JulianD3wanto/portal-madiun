@@ -1,37 +1,72 @@
-<div class="vc_column wpb_column vc_column_container td-pb-span8" style='margin-top:20px'>
-<div class="wpb_wrapper">
-<div class="clearfix"></div>
-
-<div class="td-category-header td-pb-padding-side">
+<div class="layanan-container" style="margin-top: 20px;">
     <header>
-        <h1 class="entry-title td-page-title"> <span class='kategori-title'>Download Area</span> </h1>
+        <h1 class="entry-title td-page-title">
+            <span class="kategori-title">
+                <span class="text-black">Layanan</span> <span class="text-color">Pemerintah Kota Surakarta</span>
+            </span>
+        </h1>
     </header>
 </div>
 
-<article class="post type-post status-publish format-standard has-post-thumbnail">
-    <div class="td-post-content td-pb-padding-side">
-        <table class='table table-striped table-condensed'>
-            <tr>
-                <th>No</th>
-                <th>Nama File</th>
-                <th>Hits</th>
-                <th style='width:70px'></th>
-            </tr>
+<!-- Pencarian -->
+<div class="search-container" style="margin: 20px auto; text-align: center;">
+    <input type="text" id="searchInput" class="search-input" placeholder="Cari layanan" onkeyup="filterLayanan()">
+    <button class="search-button"><i class="fa fa-search"></i></button>
+</div>
+
+<!-- Grid untuk Konten -->
+<div class="layanan-grid" id="layananGrid">
+    <?php if (!empty($download)) : ?>
+        <?php foreach ($download->result_array() as $r) : ?>
             <?php
-                $no=$this->uri->segment(3)+1;
-                foreach ($download->result_array() as $r) { 
-                    echo "<tr>
-                            <td>$no</td>
-                            <td>$r[judul]</td>
-                            <td>$r[hits] Kali</td>
-                            <td><a class='td_btn td_btn_sm td_default_btn' href='".base_url()."download/file/$r[nama_file]'>Download</a></td>
-                          </tr>";
-                $no++;
-                }
+            // Tentukan sumber gambar
+            $image_src = !empty($r['gambar']) && file_exists(FCPATH . 'asset/images/' . $r['gambar']) 
+                ? base_url('asset/images/' . $r['gambar']) 
+                : base_url('asset/images/default.png');
+
+            // Tentukan link download atau link URL dan teks tombol
+            $download_link = '';
+            $button_text = '';
+            if (!empty($r['nama_file'])) {
+                $download_link = base_url('download/file/' . urlencode($r['nama_file']));
+                $button_text = 'Unduh';
+            } elseif (!empty($r['link'])) {
+                $download_link = $r['link'];
+                $button_text = 'Selengkapnya';
+            }
             ?>
-        </table>
-    </div>
-</article>
-<div class="clearfix"></div>
+            <div class="layanan-card" data-judul="<?= htmlspecialchars(strtolower($r['judul']), ENT_QUOTES, 'UTF-8'); ?>">
+                <div class="layanan-icon">
+                    <img src="<?= $image_src; ?>" alt="<?= htmlspecialchars($r['judul'], ENT_QUOTES, 'UTF-8'); ?>" style="width: 100%; height: auto;">
+                </div>
+                <div class="layanan-content">
+                    <h3><?= htmlspecialchars($r['judul'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    <?php if (!empty($download_link)) : ?>
+                        <a class="layanan-button" href="<?= $download_link; ?>" target="_blank" rel="noopener"><?= $button_text; ?></a>
+                    <?php else : ?>
+                        <p><em>Tidak ada file atau link yang tersedia.</em></p>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    <?php else : ?>
+        <p>Tidak ada file yang tersedia untuk diunduh.</p>
+    <?php endif; ?>
 </div>
-</div>
+
+<!-- JavaScript untuk Filter -->
+<script>
+    function filterLayanan() {
+        const input = document.getElementById('searchInput').value.toLowerCase();
+        const layananCards = document.querySelectorAll('.layanan-card');
+
+        layananCards.forEach(card => {
+            const judul = card.getAttribute('data-judul');
+            if (judul.includes(input)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+</script>

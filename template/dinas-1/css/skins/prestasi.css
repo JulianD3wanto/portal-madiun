@@ -1,0 +1,168 @@
+/* General Container */
+.penghargaan-item {
+    background-color: rgba(255, 0, 0, 0.7); /* Transparan */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Bayangan ringan */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+  
+  /* Hover Effect */
+  .penghargaan-item:hover {
+    transform: scale(1.05); /* Zoom sedikit saat hover */
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2); /* Bayangan lebih besar */
+  }
+  
+  /* Penghargaan Image */
+  .penghargaan-img {
+    width: 100%;
+    height: auto;
+    max-width: 300px; /* Ukuran maksimum lebar */
+    max-height: 200px; /* Ukuran maksimum tinggi */
+    object-fit: cover; /* Pangkas gambar agar sesuai dimensi tanpa merusak aspek rasio */
+    border-radius: 8px; /* Tambahkan sedikit sudut melengkung */
+    margin: 0 auto; /* Pusatkan gambar di dalam kontainer */
+    display: block;
+  }
+  
+  /* Penghargaan Title */
+  .penghargaan-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+    text-align: center;
+  }
+  
+  /* Prestasi Item */
+  .prestasi-item {
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.8);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  /* Hover Effect for Prestasi */
+  .prestasi-item:hover {
+    transform: scale(1.03); /* Zoom sedikit saat hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Bayangan lebih besar */
+  }
+  
+  /* Prestasi Image */
+  .prestasi-img {
+    width: 100%; /* Lebar gambar mengikuti lebar kontainer */
+    height: 250px; /* Tentukan tinggi tetap untuk gambar */
+    object-fit: cover; /* Mengisi kontainer tanpa merusak rasio gambar */
+    display: block;
+    border-radius: 8px 8px 0 0; /* Sudut gambar melengkung di bagian atas */
+  }
+  
+  /* Caption for Prestasi */
+  .prestasi-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    color: rgb(255, 255, 255);
+    padding: 15px;
+    text-align: left;
+    transition: all 0.3s ease;
+    opacity: 1;
+    z-index: 2;
+  }
+  
+  /* Styling untuk teks singkat */
+  .prestasi-caption .short-text {
+    display: block;
+    transition: opacity 0.3s ease; /* Animasi saat hover */
+  }
+  
+  /* Styling untuk teks penuh (tersembunyi default) */
+  .prestasi-caption .full-text {
+    display: none; /* Default tersembunyi */
+    max-height: 4em; /* Batasi tinggi elemen */
+    overflow: hidden; /* Jika teks terlalu panjang, sembunyikan */
+    text-overflow: ellipsis; /* Tambahkan "..." untuk teks panjang */
+    transition: max-height 0.3s ease; /* Animasi saat teks diperluas */
+  }
+  
+  /* Tampilkan teks penuh saat hover */
+  .prestasi-caption:hover .short-text {
+    display: none; /* Sembunyikan teks singkat */
+  }
+  
+  .prestasi-caption:hover .full-text {
+    display: block; /* Tampilkan teks penuh */
+    max-height: none; /* Hapus batas tinggi */
+  }
+  
+  /* Warna Khusus untuk Prestasi */
+  .prestasi-caption h4.custom-color {
+    color: #ffffff; /* Ubah ini ke warna yang diinginkan */
+  }
+  
+  .prestasi-caption p.custom-color {
+    color: #ffffff; /* Ubah ini ke warna yang diinginkan */
+  }
+  
+  /* Show Caption on Hover */
+  .prestasi-item:hover .prestasi-caption {
+    opacity: 1; /* Tampilkan teks saat hover */
+  }
+  
+  /* Caption Title */
+  .prestasi-caption h4 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  /* Caption Text */
+  .prestasi-caption p {
+    margin: 0;
+    font-size: 14px;
+  }
+  
+  /* Pop-Up Detail (Optional) */
+  .prestasi-popup {
+    position: absolute;
+    bottom: 0; /* Menempatkan elemen di bawah */
+    left: 0;
+    width: 100%; /* Lebar penuh elemen parent */
+    height: 40%; /* Tinggi hanya 40% dari elemen parent */
+    background-color: rgba(15, 174, 177, 0.6); /* Background transparan */
+    color: rgb(255, 255, 255);
+    padding: 20px;
+    text-align: center;
+    opacity: 1; /* Awalnya tidak terlihat */
+    /* transition: opacity 0.3s ease-in-out; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    border-top-left-radius: 20px; /* Rounded corners di bagian atas */
+    border-top-right-radius: 20px;
+  }
+  
+  /* Show Pop-Up on Hover */
+  .prestasi-item:hover .prestasi-popup {
+    opacity: 1;
+  }
+  
+  /* Responsiveness */
+  @media (max-width: 768px) {
+    .prestasi-caption h4 {
+      font-size: 16px; /* Ukuran teks lebih kecil di layar kecil */
+    }
+    .prestasi-caption p {
+      font-size: 12px;
+    }
+    .penghargaan-img {
+      max-width: 100%; /* Sesuaikan ukuran gambar untuk perangkat kecil */
+      max-height: 150px;
+    }
+  }
+  

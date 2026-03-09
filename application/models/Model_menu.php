@@ -1,5 +1,6 @@
 <?php 
 class Model_menu extends CI_model{
+    
 	function top_menu(){
 		return $this->db->query("SELECT * FROM menu where position='Top' ORDER BY urutan ASC");
 	}

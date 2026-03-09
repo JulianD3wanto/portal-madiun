@@ -1,0 +1,111 @@
+/* Header Agenda */
+.agenda-header {
+    display: flex;
+    align-items: center; /* Membuat konten di dalamnya sejajar vertikal */
+    justify-content: start; /* Mengatur ikon dan teks tetap di awal */
+    background-color: #0aa89e;
+    padding: 10px 15px; /* Sesuaikan padding untuk ruang yang lebih baik */
+    border-radius: 5px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 26px;
+    gap: 10px; /* Memberikan jarak otomatis antara ikon dan teks */
+}
+
+.agenda-header .icon {
+    display: inline-flex; /* Menjaga ikon tetap berada di tengah */
+    justify-content: center; /* Memastikan konten di dalam ikon di tengah horizontal */
+    align-items: center; /* Memastikan konten di dalam ikon di tengah vertikal */
+    width: 40px;
+    height: 40px;
+    background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M20 2H8c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H8V4h12v16zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"></path></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+.agenda-header .title {
+    color: #fff;
+    line-height: 1.2; /* Menjaga teks tetap proporsional */
+    margin: 0; /* Menghapus margin tambahan */
+    display: flex; /* Memastikan properti fleksibel juga pada teks */
+    align-items: center; /* Menyelaraskan teks di tengah vertikal */
+}
+
+/* Agenda Items */
+.agenda-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease; /* Animasi transisi */
+}
+
+.agenda-item:hover {
+    background-color: #f9f9f9; /* Warna latar belakang saat hover */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Tambahkan bayangan */
+    transform: scale(1.02); /* Sedikit perbesar kotak */
+    border-color: #0aa89e; /* Ubah warna border */
+}
+
+.agenda-image img {
+    width: 100px;
+    height: auto;
+    object-fit: cover;
+}
+
+.agenda-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #0aa89e;
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 15px;
+    text-align: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.agenda-month {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.agenda-day {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.agenda-content {
+    flex: 1;
+    padding: 10px 15px;
+}
+
+.agenda-content h5 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: #007b5e;
+}
+
+.agenda-content h5 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.agenda-content p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+}
+
+.col-12[data-wow-delay=".4s"] {
+    margin-top: 30px; /* Atur jarak sesuai kebutuhan */
+}

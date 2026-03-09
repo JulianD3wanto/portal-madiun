@@ -1,0 +1,198 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.news-card:hover {
+    transform: scale(1.02);
+}
+
+.news-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.news-content {
+    padding: 15px;
+}
+
+.news-meta {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.news-meta span {
+    margin-right: 15px;
+    display: inline-block;
+}
+
+.news-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.news-description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.news-footer {
+    font-size: 14px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+}
+
+.see-all-button {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #007bff;
+    border: 1px solid #007bff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.see-all-button:hover {
+    background: #007bff;
+    color: #fff;
+}
+
+/* Judul Seksi */
+.section-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #040505; /* Ubah warna teks saat hover */
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.section-title::after {
+    content: ""; /* Pseudo-element kosong */
+    display: block; /* Membuat elemen seperti blok */
+    width: 50px; /* Panjang garis */
+    height: 3px; /* Tinggi garis */
+    background-color: #004d61; /* Warna garis */
+    margin-top: 5px; /* Jarak antara teks dan garis */
+    text-align: center;
+}
+
+/* Grid Horizontal */
+.news-grid-horizontal {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Membuat scroll horizontal */
+    padding: 10px 0;
+    scroll-behavior: smooth; /* Animasi scroll */
+}
+
+.news-grid-horizontal::-webkit-scrollbar {
+    height: 8px; /* Tinggi scrollbar */
+}
+
+.news-grid-horizontal::-webkit-scrollbar-thumb {
+    background-color: #00796b; /* Warna scrollbar */
+    border-radius: 4px;
+}
+
+.news-card {
+    flex: 0 0 250px; /* Lebar tetap untuk setiap kartu berita */
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.news-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.news-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.news-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0;
+}
+
+.news-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.read-more-btn {
+    display: inline-block;
+    background: #00796b; /* Ubah warna teks saat hover */
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.read-more-btn:hover {
+    background: #00796b; /* Tetap hijau gelap */
+    color: #fff; /* Warna teks tetap putih */
+}
+
+/* Tombol Lihat Semua */
+.see-all-button {
+    display: block;
+    margin: 20px auto 0;
+    text-align: center;
+    background: #00796b; /* Ubah warna teks saat hover */
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background 0.3s ease;
+    width: fit-content;
+}
+
+.see-all-button:hover {
+    background: #00796b; /* Tetap hijau gelap */
+    color: #fff; /* Ubah warna teks saat hover */
+}

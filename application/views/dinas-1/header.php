@@ -1,4 +1,15 @@
-<header id="header" class="header-no-border-bottom" data-plugin-options="{'stickyEnabled': true, 'stickyEnableOnBoxed': true, 'stickyEnableOnMobile': true, 'stickyStartAt': 190, 'stickySetTop': '-190px', 'stickyChangeLogo': false}">
+<header id="header" class="header-no-border-bottom" data-plugin-options="{'stickyEnabled': true, 'stickyEnableOnBoxed': true, 'stickyEnableOnMobile': true, 'stickyStartAt': 180, 'stickySetTop': '-180px', 'stickyChangeLogo': false}">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/layanan.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/berita.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/layanandepan.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/pengumuman.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/agenda.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/layanan-pemerintah.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/infografis.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/search.css'); ?>">
+<link rel="stylesheet" href="<?php echo base_url('template/dinas-1/css/skins/prestasi.css'); ?>">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
     <div class="header-body">
         <div class="header-container container">
             <div class="header-row">
@@ -36,7 +47,11 @@
 									Hubungi Kami
 								</a>
 
-							
+                                <li>
+                        <a href="<?php echo base_url();?>download/">
+                     Layanan
+                        </a>
+                        </li>
 						</li>
 						<li class="hidden-xs hidden-sm" style="float:right;padding:10px 13px;">
 						<form method="POST" action="<?php echo base_url();?>berita/index/">

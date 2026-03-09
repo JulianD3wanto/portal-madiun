@@ -1,78 +1,116 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 class Administrator extends CI_Controller {
-	function index(){
-		if (isset($_POST['submit'])){
-			if ($this->input->post()){
-				$username = $this->input->post('a');
-				$password = $this->input->post('b');
-				$cek = $this->model_app->cek_user($username );
-				$row = $cek->row_array();
-				$total = $cek->num_rows();
-				if ($total > 0){
-					$hash = $row['password'];
-					if (password_verify($password, $hash)) {
-					$this->session->set_userdata('upload_image_file_manager',true);
-					$this->session->set_userdata(array('username'=>$row['username'],
-									   'level'=>$row['level'],
-									   'id_session'=>$row['id_session']));
+function index() {
+    if (isset($_POST['submit'])) {
+        if ($this->input->post()) {
+            // Ambil data input dari form
+            $username = $this->input->post('a');
+            $password = $this->input->post('b');
+            $input_captcha = $this->input->post('captcha_code'); // Captcha dari input pengguna
+            $session_captcha = $this->session->userdata('mycaptcha'); // Captcha yang disimpan di session
 
-					redirect('administrator/home');
-					}else{
-						// $this->load->helper('captcha');
-						// $vals = array(
-							// 'img_path'	 => './captcha/',
-							// 'img_url'	 => base_url().'captcha/',
-							// 'font_path' => base_url().'asset/Tahoma.ttf',
-							// 'font_size'     => 37,
-							// 'img_width'	 => '200',
-							// 'img_height' => 55,
-							// 'border' => 0, 
-							// 'word_length'   => 5,
-							// 'expiration' => 7200
-						// );
+            // Validasi captcha
+            if ($input_captcha !== $session_captcha) {
+                // Jika captcha salah, tampilkan pesan error dan buat captcha baru
+                $this->load->helper('captcha');
+                $vals = array(
+                    'img_path'   => './captcha/',
+                    'img_url'    => base_url() . 'captcha/',
+                    'font_path'  => base_url() . 'asset/Tahoma.ttf',
+                    'font_size'  => 37,
+                    'img_width'  => '200',
+                    'img_height' => 55,
+                    'border'     => 0,
+                    'word_length'=> 5,
+                    'expiration' => 7200
+                );
 
-						// $cap = create_captcha($vals);
-						// $data['image'] = $cap['image'];
-						// $this->session->set_userdata('mycaptcha', $cap['word']);
-							
-						echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Username atau Password Salah!!</center></div>');
-						$data['title'] = 'Username atau Password salah!';
-						$this->load->view('administrator/view_login',$data);
-					}
-				}else{
-					$data['title'] = 'username salah atau akun anda sedang diblokir';
-					$this->load->view('administrator/view_login',$data);
-				}
-			}else{
-				  echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Security Code salah!</center></div>');
-				  redirect($this->uri->segment(1).'/index');
-			}
-		}else{
-            if ($this->session->level!=''){
-              redirect($this->uri->segment(1).'/home');
-            }else{
-                // $this->load->helper('captcha');
-                // $vals = array(
-					// 'img_path'	 => './captcha/',
-					// 'img_url'	 => base_url().'captcha/',
-					// 'font_path' => base_url().'asset/Tahoma.ttf',
-					// 'font_size'     => 37,
-					// 'img_width'	 => '200',
-					// 'img_height' => 55,
-					// 'border' => 0, 
-					// 'word_length'   => 5,
-					// 'expiration' => 7200
-				// );
+                $cap = create_captcha($vals);
+                $data['image'] = $cap['image'];
+                $this->session->set_userdata('mycaptcha', $cap['word']);
 
-                // $cap = create_captcha($vals);
-                // $data['image'] = $cap['image'];
-                // $this->session->set_userdata('mycaptcha', $cap['word']);
-    			$data['title'] = 'Administrator &rsaquo; Log In';
-    			$this->load->view('administrator/view_login',$data);
+                // Flash message untuk error captcha
+                echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Captcha salah!</center></div>');
+                $data['title'] = 'Captcha salah!';
+                $this->load->view('administrator/view_login', $data);
+                return; // Hentikan eksekusi jika captcha salah
             }
-		}
-	}
+
+            // Jika captcha benar, lanjutkan dengan validasi username dan password
+            $cek = $this->model_app->cek_user($username);
+            $row = $cek->row_array();
+            $total = $cek->num_rows();
+
+            if ($total > 0) {
+                $hash = $row['password'];
+                if (password_verify($password, $hash)) {
+                    // Login berhasil, set session
+                    $this->session->set_userdata('upload_image_file_manager', true);
+                    $this->session->set_userdata(array(
+                        'username'   => $row['username'],
+                        'level'      => $row['level'],
+                        'id_session' => $row['id_session']
+                    ));
+                    redirect('administrator/home');
+                } else {
+                    // Jika password salah, tampilkan captcha baru
+                    $this->load->helper('captcha');
+                    $vals = array(
+                        'img_path'   => './captcha/',
+                        'img_url'    => base_url() . 'captcha/',
+                        'font_path'  => base_url() . 'asset/Tahoma.ttf',
+                        'font_size'  => 37,
+                        'img_width'  => '200',
+                        'img_height' => 55,
+                        'border'     => 0,
+                        'word_length'=> 5,
+                        'expiration' => 7200
+                    );
+
+                    $cap = create_captcha($vals);
+                    $data['image'] = $cap['image'];
+                    $this->session->set_userdata('mycaptcha', $cap['word']);
+
+                    echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Username atau Password salah!</center></div>');
+                    $data['title'] = 'Username atau Password salah!';
+                    $this->load->view('administrator/view_login', $data);
+                }
+            } else {
+                $data['title'] = 'Username salah atau akun Anda sedang diblokir';
+                $this->load->view('administrator/view_login', $data);
+            }
+        } else {
+            echo $this->session->set_flashdata('message', '<div class="alert alert-danger"><center>Security Code salah!</center></div>');
+            redirect($this->uri->segment(1) . '/index');
+        }
+    } else {
+        if ($this->session->level != '') {
+            redirect($this->uri->segment(1) . '/home');
+        } else {
+            // Generate captcha baru jika user membuka halaman login
+            $this->load->helper('captcha');
+            $vals = array(
+                'img_path'   => './captcha/',
+                'img_url'    => base_url() . 'captcha/',
+                'font_path'  => base_url() . 'asset/Tahoma.ttf',
+                'font_size'  => 37,
+                'img_width'  => '200',
+                'img_height' => 55,
+                'border'     => 0,
+                'word_length'=> 5,
+                'expiration' => 7200
+            );
+
+            $cap = create_captcha($vals);
+            $data['image'] = $cap['image'];
+            $this->session->set_userdata('mycaptcha', $cap['word']);
+            $data['title'] = 'Administrator &rsaquo; Log In';
+            $this->load->view('administrator/view_login', $data);
+        }
+    }
+}
+
 
     function reset_password(){
         if (isset($_POST['submit'])){
@@ -1727,63 +1765,172 @@ class Administrator extends CI_Controller {
 
 	// Controller Modul Download
 
-	function download(){
-		cek_session_akses('download',$this->session->id_session);
-		$data['record'] = $this->model_app->view_ordering('download','id_download','DESC');
-		$this->template->load('administrator/template','administrator/mod_download/view_download',$data);
-	}
+// Controller Modul Download
 
-	function tambah_download(){
-		cek_session_akses('download',$this->session->id_session);
-		if (isset($_POST['submit'])){
-			$config['upload_path'] = 'asset/files/';
-            $config['allowed_types'] = 'gif|jpg|png|zip|rar|pdf|doc|docx|ppt|pptx|xls|xlsx|txt';
-            $config['max_size'] = '25000'; // kb
-            $this->load->library('upload', $config);
-            $this->upload->do_upload('b');
-            $hasil=$this->upload->data();
-            if ($hasil['file_name']==''){
-                    $data = array('judul'=>$this->db->escape_str($this->input->post('a')),
-                                    'tgl_posting'=>date('Y-m-d'),
-                                    'hits'=>'0');
-            }else{
-                    $data = array('judul'=>$this->db->escape_str($this->input->post('a')),
-                                    'nama_file'=>$hasil['file_name'],
-                                    'tgl_posting'=>date('Y-m-d'),
-                                    'hits'=>'0');
-            }
-            $this->model_app->insert('download',$data);
-			redirect('administrator/download');
-		}else{
-			$this->template->load('administrator/template','administrator/mod_download/view_download_tambah');
-		}
-	}
+function download() {
+    cek_session_akses('download', $this->session->id_session);
+    $data['record'] = $this->model_app->view_ordering('download', 'id_download', 'DESC');
+    $this->template->load('administrator/template', 'administrator/mod_download/view_download', $data);
+}
 
-	function edit_download(){
-		cek_session_akses('download',$this->session->id_session);
-		$id = $this->uri->segment(3);
-		if (isset($_POST['submit'])){
-			$config['upload_path'] = 'asset/files/';
-            $config['allowed_types'] = 'gif|jpg|png|zip|rar|pdf|doc|docx|ppt|pptx|xls|xlsx|txt';
-            $config['max_size'] = '25000'; // kb
-            $this->load->library('upload', $config);
-            $this->upload->do_upload('b');
-            $hasil=$this->upload->data();
-            if ($hasil['file_name']==''){
-                    $data = array('judul'=>$this->db->escape_str($this->input->post('a')));
-            }else{
-                    $data = array('judul'=>$this->db->escape_str($this->input->post('a')),
-                                    'nama_file'=>$hasil['file_name']);
+//tammbah dowload
+function tambah_download() {
+    cek_session_akses('download', $this->session->id_session);
+
+    if (isset($_POST['submit'])) {
+        // Konfigurasi untuk upload file
+        $config_file['upload_path'] = 'asset/files/';
+        $config_file['allowed_types'] = 'zip|rar|pdf|doc|docx|ppt|pptx|xls|xlsx|txt';
+        $config_file['max_size'] = '25000'; // 25MB
+        $this->load->library('upload', $config_file);
+
+        // Inisialisasi variabel
+        $file_name = '';
+        $image_name = '';
+        $link = '';
+
+        // Proses berdasarkan tipe input
+        $input_type = $this->input->post('input_type');
+
+        // Jika tipe input adalah file
+        if ($input_type === 'file') {
+            if ($this->upload->do_upload('file')) {
+                $file_data = $this->upload->data();
+                $file_name = $file_data['file_name'];
+            } else {
+                $error = $this->upload->display_errors();
+                $this->session->set_flashdata('error', "Upload file gagal: $error");
+                redirect('administrator/tambah_download');
+                return;
             }
-            $where = array('id_download' => $this->input->post('id'));
-            $this->model_app->update('download', $data, $where);
-			redirect('administrator/download');
-		}else{
-			$proses = $this->model_app->edit('download', array('id_download' => $id))->row_array();
-            $data = array('rows' => $proses);
-			$this->template->load('administrator/template','administrator/mod_download/view_download_edit',$data);
-		}
-	}
+        }
+
+        // Jika tipe input adalah link
+        if ($input_type === 'link') {
+            $link = $this->input->post('link');
+            if (filter_var($link, FILTER_VALIDATE_URL) === false) {
+                $this->session->set_flashdata('error', 'Link yang dimasukkan tidak valid.');
+                redirect('administrator/tambah_download');
+                return;
+            }
+        }
+
+        // Konfigurasi untuk upload gambar
+        $config_image['upload_path'] = 'asset/images/';
+        $config_image['allowed_types'] = 'gif|jpg|png|jpeg';
+        $config_image['max_size'] = '5000'; // 5MB
+        $this->upload->initialize($config_image);
+
+        // Proses upload gambar
+        if ($this->upload->do_upload('gambar')) {
+            $image_data = $this->upload->data();
+            $image_name = $image_data['file_name'];
+        }
+
+        // Data yang akan disimpan ke database
+        $data = array(
+            'judul'       => $this->db->escape_str($this->input->post('judul')),
+            'nama_file'   => $file_name,
+            'link'        => $link,
+            'gambar'      => $image_name,
+            'tgl_posting' => date('Y-m-d'),
+            'hits'        => 0
+        );
+
+        // Simpan data ke database
+        if ($this->model_app->insert('download', $data)) {
+            $this->session->set_flashdata('success', 'Data berhasil ditambahkan.');
+        } else {
+            $this->session->set_flashdata('error', 'Terjadi kesalahan saat menyimpan data.');
+        }
+        redirect('administrator/download');
+    } else {
+        $this->template->load('administrator/template', 'administrator/mod_download/view_download_tambah');
+    }
+}
+
+
+
+function edit_download() {
+    cek_session_akses('download', $this->session->id_session);
+    $id = $this->uri->segment(3);
+
+    if (isset($_POST['submit'])) {
+        // Konfigurasi untuk upload file
+        $config_file['upload_path'] = 'asset/files/';
+        $config_file['allowed_types'] = 'zip|rar|pdf|doc|docx|ppt|pptx|xls|xlsx|txt';
+        $config_file['max_size'] = '25000'; // 25MB
+        $this->load->library('upload', $config_file);
+
+        // Inisialisasi variabel
+        $file_name = '';
+        $image_name = '';
+        $link = '';
+
+        // Proses berdasarkan tipe input
+        $input_type = $this->input->post('input_type');
+
+        // Jika tipe input adalah file
+        if ($input_type === 'file') {
+            if ($this->upload->do_upload('b')) {
+                $file_data = $this->upload->data();
+                $file_name = $file_data['file_name'];
+            }
+        }
+
+        // Jika tipe input adalah link
+        if ($input_type === 'link') {
+            $link = $this->input->post('link');
+            if (filter_var($link, FILTER_VALIDATE_URL) === false) {
+                $this->session->set_flashdata('error', 'Link yang dimasukkan tidak valid.');
+                redirect("administrator/edit_download/$id");
+                return;
+            }
+        }
+
+        // Konfigurasi untuk upload gambar
+        $config_image['upload_path'] = 'asset/images/';
+        $config_image['allowed_types'] = 'gif|jpg|jpeg|png';
+        $config_image['max_size'] = '5000'; // 5MB
+        $this->upload->initialize($config_image);
+
+        // Proses upload gambar
+        if ($this->upload->do_upload('gambar')) {
+            $image_data = $this->upload->data();
+            $image_name = $image_data['file_name'];
+        }
+
+        // Data untuk update
+        $data = array(
+            'judul' => $this->db->escape_str($this->input->post('a'))
+        );
+
+        if ($input_type === 'file' && !empty($file_name)) {
+            $data['nama_file'] = $file_name;
+            $data['link'] = null; // Hapus link jika file diunggah
+        }
+
+        if ($input_type === 'link') {
+            $data['link'] = $link;
+            $data['nama_file'] = null; // Hapus file jika link diinput
+        }
+
+        if (!empty($image_name)) {
+            $data['gambar'] = $image_name;
+        }
+
+        $where = array('id_download' => $this->input->post('id'));
+        $this->model_app->update('download', $data, $where);
+
+        $this->session->set_flashdata('success', 'Data berhasil diupdate.');
+        redirect('administrator/download');
+    } else {
+        $proses = $this->model_app->edit('download', array('id_download' => $id))->row_array();
+        $data = array('rows' => $proses);
+        $this->template->load('administrator/template', 'administrator/mod_download/view_download_edit', $data);
+    }
+}
+
 
 	function delete_download(){
         cek_session_akses('download',$this->session->id_session);
@@ -1988,65 +2135,316 @@ class Administrator extends CI_Controller {
 
 
     // Controller Modul Jajak Pendapat
-
-    function jajakpendapat(){
-        cek_session_akses('jajakpendapat',$this->session->id_session);
-        if ($this->session->level=='admin'){
-            $data['record'] = $this->model_app->view_ordering('poling','id_poling','DESC');
-        }else{
-            $data['record'] = $this->model_app->view_where_ordering('poling',array('username'=>$this->session->username),'id_poling','DESC');
-        }
-        $this->template->load('administrator/template','administrator/mod_jajakpendapat/view_jajakpendapat',$data);
+    function infografis() {
+        cek_session_akses('infografis', $this->session->id_session); // Cek akses session
+        $data['infografis'] = $this->model_app->view_ordering('infografis', 'id', 'DESC'); // Ambil data dari tabel
+        $this->template->load('administrator/template', 'administrator/mod_infografis/view_infografis', $data); // Kirim ke view
     }
-
-    function tambah_jajakpendapat(){
-        cek_session_akses('jajakpendapat',$this->session->id_session);
-        if (isset($_POST['submit'])){
-            $data = array('pilihan'=>$this->input->post('a'),
-                          'status'=>$this->input->post('b'),
-                          'username'=>$this->session->username,
-                          'rating'=>'0',
-                          'aktif'=>$this->input->post('c'));
-            $this->model_app->insert('poling',$data);
-            redirect('administrator/jajakpendapat');
-        }else{
-            $this->template->load('administrator/template','administrator/mod_jajakpendapat/view_jajakpendapat_tambah');
-        }
-    }
-
-    function edit_jajakpendapat(){
-        cek_session_akses('jajakpendapat',$this->session->id_session);
-        $id = $this->uri->segment(3);
-        if (isset($_POST['submit'])){
-            $data = array('pilihan'=>$this->input->post('a'),
-                          'status'=>$this->input->post('b'),
-                          'aktif'=>$this->input->post('c'));
-            $where = array('id_poling' => $this->input->post('id'));
-            $this->model_app->update('poling', $data, $where);
-            redirect('administrator/jajakpendapat');
-        }else{
-            if ($this->session->level=='admin'){
-                 $proses = $this->model_app->edit('poling', array('id_poling' => $id))->row_array();
-            }else{
-                $proses = $this->model_app->edit('poling', array('id_poling' => $id, 'username' => $this->session->username))->row_array();
+    
+    
+    function tambah_infografis() {
+        cek_session_akses('infografis', $this->session->id_session);
+        if (isset($_POST['submit'])) {
+            // Konfigurasi upload gambar
+            $config['upload_path'] = './uploads/infografis/';
+            $config['allowed_types'] = 'jpg|jpeg|png|gif';
+            $config['max_size'] = 2048; // Maksimum ukuran file 2MB
+            $this->load->library('upload', $config);
+    
+            // Cek apakah gambar berhasil diupload
+            if ($this->upload->do_upload('gambar')) {
+                $gambar = $this->upload->data('file_name'); // Ambil nama file yang diupload
+            } else {
+                $gambar = ''; // Jika tidak ada gambar yang diupload
             }
-            $data = array('rows' => $proses);
-            $this->template->load('administrator/template','administrator/mod_jajakpendapat/view_jajakpendapat_edit',$data);
+    
+            // Data yang akan disimpan
+            $data = [
+                'judul'     => $this->input->post('judul'),
+                'deskripsi' => $this->input->post('deskripsi'),
+                'gambar'    => $gambar,
+                'aktif'     => $this->input->post('aktif')
+            ];
+    
+            $this->model_app->insert('infografis', $data); // Simpan data ke database
+            $this->session->set_flashdata('success', 'Data berhasil ditambahkan!');
+            redirect('administrator/infografis');
+        } else {
+            $this->template->load('administrator/template', 'administrator/mod_infografis/view_infografis_tambah');
         }
     }
-
-    function delete_jajakpendapat(){
-        cek_session_akses('jajakpendapat',$this->session->id_session);
-        if ($this->session->level=='admin'){
-            $id = array('id_poling' => $this->uri->segment(3));
-        }else{
-            $id = array('id_poling' => $this->uri->segment(3), 'username'=>$this->session->username);
+    
+    function edit_infografis($id) {
+        cek_session_akses('infografis', $this->session->id_session);
+    
+        if (isset($_POST['submit'])) {
+            // Konfigurasi upload gambar
+            $config['upload_path'] = './uploads/infografis/';
+            $config['allowed_types'] = 'jpg|jpeg|png|gif';
+            $config['max_size'] = 2048; // Maksimum ukuran file 2MB
+            $this->load->library('upload', $config);
+    
+            // Cek apakah ada file baru yang diupload
+            if ($this->upload->do_upload('gambar')) {
+                $gambar = $this->upload->data('file_name'); // Ambil nama file yang diupload
+            } else {
+                $gambar = $this->input->post('gambar_lama'); // Gunakan gambar lama jika tidak ada file baru
+            }
+    
+            // Data yang akan diupdate
+            $data = [
+                'judul'     => $this->input->post('judul'),
+                'deskripsi' => $this->input->post('deskripsi'),
+                'gambar'    => $gambar,
+                'aktif'     => $this->input->post('aktif'),
+            ];
+    
+            // Update data di database
+            $this->model_app->update('infografis', $data, ['id' => $id]);
+            $this->session->set_flashdata('success', 'Data berhasil diupdate!');
+            redirect('administrator/infografis');
+        } else {
+            // Ambil data berdasarkan ID
+            $data['rows'] = $this->model_app->edit('infografis', ['id' => $id])->row_array();
+    
+            // Validasi jika data tidak ditemukan
+            if (!$data['rows']) {
+                $this->session->set_flashdata('error', 'Data tidak ditemukan!');
+                redirect('administrator/infografis');
+            }
+    
+            // Load form edit
+            $this->template->load('administrator/template', 'administrator/mod_infografis/view_infografis_edit', $data);
         }
-        $this->model_app->delete('poling',$id);
-        redirect('administrator/jajakpendapat');
+    }
+    
+    
+    function delete_infografis() {
+        cek_session_akses('infografis', $this->session->id_session);
+        $id = $this->uri->segment(3);
+    
+        // Hapus data di database
+        $data = $this->model_app->edit('infografis', ['id' => $id])->row_array(); // Ambil data berdasarkan ID
+    
+        // Hapus gambar terkait jika ada
+        if ($data['gambar'] != '' && file_exists('./uploads/infografis/' . $data['gambar'])) {
+            unlink('./uploads/infografis/' . $data['gambar']); // Hapus file gambar
+        }
+    
+        $this->model_app->delete('infografis', ['id' => $id]); // Hapus data di database
+        $this->session->set_flashdata('success', 'Data berhasil dihapus!');
+        redirect('administrator/infografis');
     }
 
+    // // Controller Modul Penghargaan - Start 
+        
+    // function listpenghargaan() {    
+    //     cek_session_akses('listpenghargaan', $this->session->id_session);
+        
+    //     if ($this->session->level == 'admin') {
+    //         // Ambil semua data penghargaan
+    //         $data['record'] = $this->model_app->view_ordering('penghargaan', 'id_penghargaan', 'DESC');
+    //     } else {
+    //         // Ambil data penghargaan berdasarkan username
+    //         $data['record'] = $this->model_app->view_where_ordering('penghargaan', array('username' => $this->session->username), 'id_penghargaan', 'DESC');
+    //     }
+        
+    //     // Kirim data ke tampilan
+    //     $this->template->load('administrator/template', 'administrator/mod_penghargaan/view_penghargaan', $data);
+    // }
+    
+    
+    // function tambah_listpenghargaan() {
+    //     cek_session_akses('listpenghargaan', $this->session->id_session);
+    //     if (isset($_POST['submit'])) {
+    //         $config['upload_path'] = 'asset/foto_penghargaan/';
+    //         $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
+    //         $config['max_size'] = '3000'; // kb
+    //         $this->load->library('upload', $config);
+    //         $this->upload->do_upload('k');
+    //         $hasil = $this->upload->data();
 
+    //         $config['source_image'] = 'asset/foto_penghargaan/' . $hasil['file_name'];
+    //         $config['wm_text'] = '';
+    //         $config['wm_type'] = 'text';
+    //         $config['wm_font_path'] = './system/fonts/texb.ttf';
+    //         $config['wm_font_size'] = '18';
+    //         $config['wm_font_color'] = 'ffffff';
+    //         $config['wm_vrt_alignment'] = 'middle';
+    //         $config['wm_hor_alignment'] = 'center';
+    //         $config['wm_padding'] = '20';
+    //         $this->load->library('image_lib', $config);
+    //         $this->image_lib->watermark();
+
+    //         if ($this->session->level == 'kontributor') {
+    //             $status = 'N';
+    //         } else {
+    //             $status = 'Y';
+    //         }
+    //         if ($this->input->post('j') != '') {
+    //             $tag_seo = $this->input->post('j');
+    //             $tag = implode(',', $tag_seo);
+    //         } else {
+    //             $tag = '';
+    //         }
+    //         if ($hasil['file_name'] == '') {
+    //             $data = array(
+    //                 'id_kategori' => $this->db->escape_str($this->input->post('a')),
+    //                 'username' => $this->session->username,
+    //                 'judul' => $this->db->escape_str($this->input->post('b')),
+    //                 'sub_judul' => $this->db->escape_str($this->input->post('c')),
+    //                 'youtube' => $this->db->escape_str($this->input->post('d')),
+    //                 'judul_seo' => seo_title($this->input->post('b')),
+    //                 'headline' => $this->db->escape_str($this->input->post('e')),
+    //                 'aktif' => $this->db->escape_str($this->input->post('f')),
+    //                 'utama' => $this->db->escape_str($this->input->post('g')),
+    //                 'isi_penghargaan' => $this->input->post('h'),
+    //                 'keterangan_gambar' => $this->input->post('i'),
+    //                 'hari' => hari_ini(date('w')),
+    //                 'tanggal' => date('Y-m-d'),
+    //                 'jam' => date('H:i:s'),
+    //                 'dibaca' => '0',
+    //                 'tag' => $tag,
+    //                 'status' => $status
+    //             );
+    //         } else {
+    //             $data = array(
+    //                 'id_kategori' => $this->db->escape_str($this->input->post('a')),
+    //                 'username' => $this->session->username,
+    //                 'judul' => $this->db->escape_str($this->input->post('b')),
+    //                 'sub_judul' => $this->db->escape_str($this->input->post('c')),
+    //                 'youtube' => $this->db->escape_str($this->input->post('d')),
+    //                 'judul_seo' => seo_title($this->input->post('b')),
+    //                 'headline' => $this->db->escape_str($this->input->post('e')),
+    //                 'aktif' => $this->db->escape_str($this->input->post('f')),
+    //                 'utama' => $this->db->escape_str($this->input->post('g')),
+    //                 'isi_penghargaan' => $this->input->post('h'),
+    //                 'keterangan_gambar' => $this->input->post('i'),
+    //                 'hari' => hari_ini(date('w')),
+    //                 'tanggal' => date('Y-m-d'),
+    //                 'jam' => date('H:i:s'),
+    //                 'gambar' => $hasil['file_name'],
+    //                 'dibaca' => '0',
+    //                 'tag' => $tag,
+    //                 'status' => $status
+    //             );
+    //         }
+    //         $this->model_app->insert('penghargaan', $data);
+    //         redirect('administrator/listpenghargaan');
+    //     } else {
+    //         $data['tag'] = $this->model_app->view_ordering('tag', 'id_tag', 'DESC');
+    //         $data['record'] = $this->model_app->view_ordering('kategori', 'id_kategori', 'DESC');
+    //         $this->template->load('administrator/template', 'administrator/mod_penghargaan/view_penghargaan_tambah', $data);
+    //     }
+    // }
+
+    // function tambah_penghargaan() {
+    //     cek_session_akses('listpenghargaan', $this->session->id_session);
+    //     if (isset($_POST['submit'])) {
+    //         $config['upload_path'] = 'asset/foto_penghargaan/';
+    //         $config['allowed_types'] = 'gif|jpg|png|JPG|JPEG';
+    //         $config['max_size'] = '3000'; // kb
+    //         $this->load->library('upload', $config);
+
+    //         if (!$this->upload->do_upload('gambar')) {
+    //             // Jika upload gagal
+    //             $error = $this->upload->display_errors();
+    //             // Menangani error jika perlu
+    //             echo $error;
+    //         } else {
+    //             $hasil = $this->upload->data();
+    //             $gambar = $hasil['file_name'];
+    //         }
+
+    //         $data = array(
+    //             'nama_penghargaan' => $this->input->post('nama_penghargaan'),
+    //             'username' => $this->session->username,
+    //             'judul' => $this->db->escape_str($this->input->post('b')),
+    //             'deskripsi' => $this->input->post('c'),
+    //             'tanggal' => date('Y-m-d'),
+    //             'status' => $this->input->post('status') // Mengambil nilai dari form
+    //         );
+
+    //         // Jika ada gambar yang diupload
+    //         if (isset($gambar)) {
+    //             $data['gambar'] = $gambar;
+    //         }
+
+    //         $this->model_app->insert('penghargaan', $data);
+    //         redirect('administrator/listpenghargaan');
+    //     } else {
+    //         $this->template->load('administrator/template', 'administrator/mod_penghargaan/view_penghargaan_tambah');
+    //     }
+    // }
+
+    // public function edit_penghargaan() {
+    //     if (isset($_POST['submit'])) {
+    //         $id = $this->input->post('id');
+            
+    //         // Ambil status dari input form
+    //         $status = $this->input->post('status'); // Nilai 'Y' atau 'N'
+
+    //         $data = array(
+    //             'nama_penghargaan' => $this->input->post('nama_penghargaan'),
+    //             'deskripsi' => $this->input->post('deskripsi'),
+    //             'tanggal' => $this->input->post('tanggal'),
+    //             'status' => $status // Tambahkan status ke dalam data
+    //         );
+            
+    //         // Proses upload gambar jika ada file baru
+    //         if (!empty($_FILES['gambar']['name'])) {
+    //             $config['upload_path'] = './asset/foto_penghargaan/';
+    //             $config['allowed_types'] = 'jpg|png|jpeg';
+    //             $this->load->library('upload', $config);
+                
+    //             if ($this->upload->do_upload('gambar')) {
+    //                 $upload_data = $this->upload->data();
+    //                 $data['gambar'] = $upload_data['file_name'];
+    //             }
+    //         }
+
+    //         // Update data penghargaan
+    //         $this->model_app->update('penghargaan', $data, array('id_penghargaan' => $id));
+    //         redirect('administrator/listpenghargaan');
+    //     } else {
+    //         $id = $this->uri->segment(3);
+    //         $data['rows'] = $this->model_app->view_where('penghargaan', array('id_penghargaan' => $id))->row_array();
+    //         $data['record'] = $this->model_app->view('kategori');
+    //         $this->template->load('administrator/template', 'administrator/mod_penghargaan/edit_penghargaan', $data);
+    //     }
+    // }
+
+    // function delete_penghargaan(){
+    //     // Mengecek akses sesuai dengan hak akses pengguna
+    //     cek_session_akses('penghargaan', $this->session->id_session);
+    
+    //     // Periksa apakah segment URL ada
+    //     $id_penghargaan = $this->uri->segment(3);
+    //     if (empty($id_penghargaan)) {
+    //         // Redirect atau tampilkan pesan error jika ID tidak ditemukan
+    //         redirect('administrator/penghargaan');
+    //         return;
+    //     }
+    
+    //     // Logika untuk admin dan non-admin
+    //     if ($this->session->level == 'admin') {
+    //         // Admin dapat menghapus semua data berdasarkan ID penghargaan
+    //         $id = array('id_penghargaan' => $id_penghargaan);
+    //     } else {
+    //         // Non-admin hanya dapat menghapus data miliknya sendiri
+    //         $id = array('id_penghargaan' => $id_penghargaan, 'username' => $this->session->username);
+    //     }
+    
+    //     // Menghapus data dari tabel 'penghargaan'
+    //     $this->model_app->delete('penghargaan', $id);
+    
+    //     // Redirect kembali ke halaman daftar penghargaan
+    //     redirect('administrator/listpenghargaan');
+    // }
+    
+
+    // // Controller Modul Penghargaan - End 
+    
 	// Controller Modul YM
 
 	function ym(){

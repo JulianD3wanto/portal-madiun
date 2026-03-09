@@ -1,0 +1,6 @@
+.layanan-pemerintah {
+    background: url('asset/images/batik-background.jpg') no-repeat center center;
+    background-size: cover;
+    padding: 20px; /* Untuk memberi ruang di dalam section */
+    border-radius: 10px; /* Opsional, jika ingin sudut membulat */
+}

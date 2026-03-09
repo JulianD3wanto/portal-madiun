@@ -4,19 +4,24 @@
 <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
  <link rel="stylesheet" href="<?php echo base_url(); ?>template/<?php echo template(); ?>/css/sliderlogo.css">
 
-<div class="container">
+ <div class="container">
    <section class="customer-logos slider">
    <?php
 		$linkterkait = $this->model_utama->view_ordering_limit('iklantengah','id_iklantengah','ASC',0,10);            
 		$no = 0;
 		foreach ($linkterkait->result_array() as $r){ 
    ?>
-      <div class="slide"><a href="<?php echo $r['url'] ;?>"><img src="<?php echo base_url() . "asset/foto_iklantengah/" . $r['gambar'] ?>"></a></div>
+      <div class="slide">
+          <a href="<?php echo $r['url']; ?>" target="_blank">  <!-- Link untuk mengarahkan ke halaman lain -->
+              <img src="<?php echo base_url() . "asset/foto_iklantengah/" . $r['gambar']; ?>" alt="Image">
+          </a>
+      </div>
    <?php
 		}
 	?>   
    </section>
 </div>
+
 
 <script>
 $(document).ready(function(){
